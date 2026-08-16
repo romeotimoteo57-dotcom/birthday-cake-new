@@ -1,1 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<title>Happy Birthday 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff8fb3, #ffc3d7, #ffd6e5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* BACKGROUND HEARTS */
+.hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    top: -50px;
+    font-size: 25px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+.heart:nth-child(1) {
+    left: 5%;
+    animation-duration: 7s;
+    animation-delay: 0s;
+}
+
+.heart:nth-child(2) {
+    left: 15%;
+    animation-duration: 9s;
+    animation-delay: 2s;
+}
+
+.heart:nth-child(3) {
+    left: 27%;
+    animation-duration: 6s;
+    animation-delay: 1s;
+}
+
+.heart:nth-child(4) {
+    left: 40%;
+    animation-duration: 8s;
+    animation-delay: 3s;
+}
+
+.heart:nth-child(5) {
+    left: 55%;
+    animation-duration: 7s;
+    animation-delay: 1s;
+}
+
+.heart:nth-child(6) {
+    left: 68%;
+    animation-duration: 10s;
+    animation-delay: 4s;
+}
+
+.heart:nth-child(7) {
+    left: 80%;
+    animation-duration: 7s;
+    animation-delay: 2s;
+}
+
+.heart:nth-child(8) {
+    left: 92%;
+    animation-duration: 9s;
+    animation-delay: 0s;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-80px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN */
+.container {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    padding: 20px;
+}
+
+.title {
+    color: #7a3151;
+    font-size: clamp(32px, 8vw, 55px);
+    font-weight: bold;
+    margin-bottom: 100px;
+    text-shadow: 2px 3px 5px rgba(0,0,0,0.15);
+    animation: titlePop 1.5s ease-out;
+}
+
+.title span {
+    color: #ff3b91;
+}
+
+@keyframes titlePop {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* CAKE AREA */
+.cake-area {
+    position: relative;
+    width: 330px;
+    height: 280px;
+    margin: auto;
+}
+
+/* PLATE */
+.plate {
+    position: absolute;
+    width: 330px;
+    height: 35px;
+    bottom: 10px;
+    left: 0;
+    background: white;
+    border-radius: 50%;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.18);
+}
+
+/* CAKE */
+.cake {
+    position: absolute;
+    width: 300px;
+    height: 170px;
+    left: 15px;
+    bottom: 35px;
+    background: linear-gradient(#b86b3e, #8f4527);
+    border-radius: 0 0 25px 25px;
+    box-shadow: 0 15px 20px rgba(0,0,0,0.18);
+    animation: cakePop 1s ease-out;
+}
+
+@keyframes cakePop {
+    0% {
+        transform: translateY(100px) scale(0.5);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+/* CAKE TOP */
+.cake-top {
+    position: absolute;
+    width: 100%;
+    height: 65px;
+    top: -30px;
+    left: 0;
+    background: #fff0c7;
+    border-radius: 50%;
+    border: 3px solid #f0d9a0;
+}
+
+/* CREAM */
+.cream {
+    position: absolute;
+    width: 100%;
+    height: 25px;
+    top: 20px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+/* DRIPS */
+.drip {
+    position: absolute;
+    top: 35px;
+    width: 30px;
+    height: 40px;
+    background: white;
+    border-radius: 0 0 20px 20px;
+}
+
+.drip:nth-child(2) {
+    left: 35px;
+}
+
+.drip:nth-child(3) {
+    left: 100px;
+}
+
+.drip:nth-child(4) {
+    left: 170px;
+}
+
+.drip:nth-child(5) {
+    left: 235px;
+}
+
+/* CANDLES */
+.candle {
+    position: absolute;
+    width: 18px;
+    height: 65px;
+    top: -95px;
+    background: repeating-linear-gradient(
+        45deg,
+        #ff5c8a 0px,
+        #ff5c8a 8px,
+        #fff 8px,
+        #fff 12px
+    );
+    border-radius: 5px;
+    z-index: 5;
+}
+
+.candle1 {
+    left: 85px;
+}
+
+.candle2 {
+    left: 141px;
+}
+
+.candle3 {
+    left: 197px;
+}
+
+/* FLAMES */
+.flame {
+    position: absolute;
+    width: 18px;
+    height: 28px;
+    top: -28px;
+    left: 0;
+    background: #ffb300;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    animation: flicker 0.4s infinite alternate;
+    box-shadow: 0 0 15px #ff9800;
+}
+
+@keyframes flicker {
+    from {
+        transform: rotate(-45deg) scale(1);
+    }
+
+    to {
+        transform: rotate(-45deg) scale(1.15);
+    }
+}
+
+/* CHERRIES */
+.cherry {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #e91e63;
+    border-radius: 50%;
+    top: 20px;
+    z-index: 4;
+    box-shadow: inset -3px -3px 5px rgba(0,0,0,0.2);
+}
+
+.cherry::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 12px;
+    border-top: 2px solid #388e3c;
+    border-radius: 50%;
+    top: -8px;
+    left: 5px;
+    transform: rotate(-25deg);
+}
+
+.cherry1 {
+    left: 45px;
+}
+
+.cherry2 {
+    left: 125px;
+}
+
+.cherry3 {
+    left: 210px;
+}
+
+.cherry4 {
+    left: 260px;
+}
+
+/* MESSAGE */
+.message {
+    margin-top: 30px;
+    color: #7a3151;
+    font-size: clamp(17px, 4vw, 24px);
+    font-weight: bold;
+    animation: messageIn 2s ease;
+}
+
+@keyframes messageIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* BUTTON */
+button {
+    margin-top: 18px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff3b91;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* CONFETTI */
+.confetti {
+    position: fixed;
+    top: -20px;
+    font-size: 22px;
+    animation: confettiFall 3s linear forwards;
+    z-index: 20;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 400px) {
+    .cake-area {
+        transform: scale(0.85);
+    }
+
+    .title {
+        margin-bottom: 70px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEARTS -->
+<div class="hearts">
+    <div class="heart">💗</div>
+    <div class="heart">💕</div>
+    <div class="heart">💖</div>
+    <div class="heart">💗</div>
+    <div class="heart">💞</div>
+    <div class="heart">💖</div>
+    <div class="heart">💕</div>
+    <div class="heart">💗</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+    <h1 class="title">
+        Happy <span>Birthday!</span> 🎉
+    </h1>
+
+    <div class="cake-area">
+
+        <div class="plate"></div>
+
+        <div class="cake">
+
+            <div class="cake-top">
+
+                <div class="cream"></div>
+
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+
+                <div class="cherry cherry1"></div>
+                <div class="cherry cherry2"></div>
+                <div class="cherry cherry3"></div>
+                <div class="cherry cherry4"></div>
+
+            </div>
+
+            <!-- CANDLES -->
+            <div class="candle candle1">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle candle2">
+                <div class="flame"></div>
+            </div>
+
+            <div class="candle candle3">
+                <div class="flame"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="message">
+        Wishing you a wonderful birthday! 🎂💖
+    </div>
+
+    <button onclick="celebrate()">
+        🎉 Celebrate!
+    </button>
+
+</div>
+
+<script>
+function celebrate() {
+
+    const emojis = ["🎉", "🎊", "💖", "💕", "✨", "🎂", "🥳"];
+
+    for (let i = 0; i < 35; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.textContent =
+            emojis[Math.floor(Math.random() * emojis.length)];
+
+        confetti.style.left =
+            Math.random() * 100 + "vw";
+
+        confetti.style.animationDuration =
+            (2 + Math.random() * 2) + "s";
+
+        confetti.style.fontSize =
+            (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 4000);
+    }
+}
+</script>
+
+</body>
+  </html>
