@@ -21,20 +21,37 @@ body {
     color: white;
 }
 
-/* Web background */
+/* =========================
+   SPIDER WEB BACKGROUND
+========================= */
+
 .web {
     position: fixed;
     inset: 0;
     pointer-events: none;
     opacity: .25;
+
     background-image:
-        radial-gradient(circle at 50% 50%, transparent 0 80px, white 81px 83px, transparent 84px),
-        radial-gradient(circle at 50% 50%, transparent 0 160px, white 161px 163px, transparent 164px),
-        radial-gradient(circle at 50% 50%, transparent 0 240px, white 241px 243px, transparent 244px);
-    background-size: 100% 100%;
+        radial-gradient(
+            circle at 50% 50%,
+            transparent 0 80px,
+            white 81px 83px,
+            transparent 84px
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            transparent 0 160px,
+            white 161px 163px,
+            transparent 164px
+        ),
+        radial-gradient(
+            circle at 50% 50%,
+            transparent 0 240px,
+            white 241px 243px,
+            transparent 244px
+        );
 }
 
-/* Web lines */
 .web::before,
 .web::after {
     content: "";
@@ -43,21 +60,30 @@ body {
     height: 200%;
     left: -50%;
     top: -50%;
+
     background:
         repeating-conic-gradient(
             from 0deg,
             transparent 0deg 14deg,
             rgba(255,255,255,.7) 14.5deg 15deg
         );
-    mask-image: radial-gradient(circle, black 0%, transparent 70%);
+
+    mask-image: radial-gradient(
+        circle,
+        black 0%,
+        transparent 70%
+    );
 }
 
-/* Top title */
+/* =========================
+   TITLE
+========================= */
+
 header {
     position: relative;
     z-index: 5;
     text-align: center;
-    padding: 55px 15px 10px;
+    padding: 55px 15px 5px;
 }
 
 header h1 {
@@ -65,9 +91,12 @@ header h1 {
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 2px;
+    line-height: 1.05;
+
     color: #fff;
+
     text-shadow:
-        4px 4px 0 #d71920,
+        5px 5px 0 #d71920,
         0 0 15px rgba(255,0,0,.7);
 }
 
@@ -76,17 +105,27 @@ header h1 span {
 }
 
 .subtitle {
-    margin-top: 10px;
-    font-size: 20px;
+    margin-top: 15px;
+
+    font-size: clamp(17px, 4vw, 25px);
     font-weight: bold;
+
     letter-spacing: 3px;
+
+    text-shadow:
+        2px 2px 0 #000;
 }
 
-/* Spider superhero */
+/* =========================
+   SPIDER
+========================= */
+
 .hero {
     position: relative;
     z-index: 3;
-    height: 210px;
+
+    height: 150px;
+
     display: flex;
     justify-content: center;
     align-items: center;
@@ -94,201 +133,407 @@ header h1 span {
 
 .spider {
     position: relative;
+
     width: 110px;
     height: 110px;
+
     animation: swing 3s ease-in-out infinite;
 }
 
 .spider::before {
     content: "🕷️";
+
     position: absolute;
+
     font-size: 105px;
-    filter: drop-shadow(0 8px 10px #000);
+
+    filter:
+        drop-shadow(0 8px 10px #000);
 }
 
 .web-line {
     position: absolute;
+
     width: 3px;
-    height: 170px;
+    height: 130px;
+
     background: white;
+
     opacity: .7;
-    top: -150px;
+
+    top: -115px;
     left: 54px;
 }
 
-/* Cake */
+/* =========================
+   CAKE AREA
+========================= */
+
 .cake-area {
     position: relative;
     z-index: 4;
+
     width: min(430px, 85%);
+
     margin: auto;
+
+    padding-top: 80px;
 }
 
-.cake {
-    position: relative;
-    height: 190px;
-    background: linear-gradient(90deg, #8e251e, #c9452d, #8e251e);
-    border-radius: 20px 20px 30px 30px;
-    box-shadow: 0 20px 35px rgba(0,0,0,.45);
-    border: 5px solid #e6b08d;
-}
+/* =========================
+   CANDLES
+========================= */
 
-.cream {
-    position: absolute;
-    width: 100%;
-    height: 48px;
-    top: -22px;
-    left: 0;
-    background: #fff3df;
-    border-radius: 50%;
-    box-shadow: 0 8px 0 #f5d5b3;
-}
-
-.drip {
-    position: absolute;
-    width: 45px;
-    height: 65px;
-    top: 0;
-    background: #fff3df;
-    border-radius: 0 0 25px 25px;
-}
-
-.drip:nth-child(1) { left: 35px; }
-.drip:nth-child(2) { left: 145px; }
-.drip:nth-child(3) { right: 145px; }
-.drip:nth-child(4) { right: 35px; }
-
-.cherry {
-    position: absolute;
-    top: -2px;
-    font-size: 28px;
-}
-
-.c1 { left: 70px; }
-.c2 { left: 175px; }
-.c3 { right: 175px; }
-.c4 { right: 70px; }
-
-/* Candles */
 .candles {
     position: absolute;
-    top: -110px;
+
+    top: 10px;
     left: 0;
+
     width: 100%;
+
     display: flex;
     justify-content: center;
+
     gap: 55px;
+
+    z-index: 10;
 }
 
 .candle {
     width: 25px;
     height: 75px;
-    background: repeating-linear-gradient(
-        -45deg,
-        #fff 0 10px,
-        #e71920 10px 20px
-    );
-    border-radius: 5px;
+
+    background:
+        repeating-linear-gradient(
+            -45deg,
+            #ffffff 0 10px,
+            #e71920 10px 20px
+        );
+
+    border-radius: 4px;
+
     position: relative;
+
+    box-shadow:
+        0 4px 5px rgba(0,0,0,.3);
 }
 
 .flame {
     position: absolute;
+
     width: 24px;
     height: 35px;
+
     background: #ffbd00;
-    border-radius: 50% 50% 50% 50%;
-    top: -38px;
+
+    border-radius:
+        50% 50% 50% 50%;
+
+    top: -36px;
     left: 1px;
-    box-shadow: 0 0 25px #ff8c00;
-    animation: flicker .7s infinite alternate;
+
+    box-shadow:
+        0 0 25px #ff8c00;
+
+    animation:
+        flicker .7s infinite alternate;
 }
 
-/* Message */
+/* =========================
+   CAKE
+========================= */
+
+.cake {
+    position: relative;
+
+    height: 190px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #8e251e,
+            #c9452d,
+            #8e251e
+        );
+
+    border-radius:
+        20px 20px 30px 30px;
+
+    box-shadow:
+        0 20px 35px rgba(0,0,0,.45);
+
+    border:
+        5px solid #e6b08d;
+}
+
+.cream {
+    position: absolute;
+
+    width: 100%;
+    height: 48px;
+
+    top: -22px;
+    left: 0;
+
+    background: #fff3df;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 8px 0 #f5d5b3;
+}
+
+.drip {
+    position: absolute;
+
+    width: 45px;
+    height: 65px;
+
+    top: 0;
+
+    background: #fff3df;
+
+    border-radius:
+        0 0 25px 25px;
+}
+
+.drip:nth-child(1) {
+    left: 35px;
+}
+
+.drip:nth-child(2) {
+    left: 145px;
+}
+
+.drip:nth-child(3) {
+    right: 145px;
+}
+
+.drip:nth-child(4) {
+    right: 35px;
+}
+
+/* Cherries */
+
+.cherry {
+    position: absolute;
+
+    top: -2px;
+
+    font-size: 28px;
+
+    z-index: 4;
+}
+
+.c1 {
+    left: 70px;
+}
+
+.c2 {
+    left: 175px;
+}
+
+.c3 {
+    right: 175px;
+}
+
+.c4 {
+    right: 70px;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
 .message {
     position: relative;
     z-index: 5;
+
     text-align: center;
-    margin: 60px auto 20px;
-    padding: 0 20px;
+
+    margin:
+        55px auto 20px;
+
+    padding:
+        0 20px;
 }
 
 .message h2 {
-    font-size: clamp(25px, 6vw, 42px);
+    font-size:
+        clamp(25px, 6vw, 42px);
+
     color: #fff;
-    text-shadow: 3px 3px 0 #d71920;
+
+    text-shadow:
+        3px 3px 0 #d71920;
 }
 
 .message p {
     margin-top: 15px;
+
     font-size: 18px;
+
+    line-height: 1.5;
 }
 
-/* Button */
+/* =========================
+   BUTTON
+========================= */
+
 button {
     position: relative;
     z-index: 5;
+
     display: block;
-    margin: 30px auto 50px;
-    padding: 18px 45px;
+
+    margin:
+        30px auto 50px;
+
+    padding:
+        18px 45px;
+
     border: none;
+
     border-radius: 50px;
-    background: linear-gradient(135deg, #e71920, #a90009);
+
+    background:
+        linear-gradient(
+            135deg,
+            #e71920,
+            #a90009
+        );
+
     color: white;
+
     font-size: 22px;
+
     font-weight: bold;
+
     cursor: pointer;
-    box-shadow: 0 10px 25px rgba(0,0,0,.4);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,.4);
+
     transition: .3s;
 }
 
 button:hover {
     transform: scale(1.08);
-    box-shadow: 0 0 30px #e71920;
+
+    box-shadow:
+        0 0 30px #e71920;
 }
 
-/* Confetti */
+/* =========================
+   CONFETTI
+========================= */
+
 .confetti {
     position: fixed;
+
     top: -20px;
+
     width: 10px;
     height: 18px;
-    z-index: 10;
-    animation: fall linear forwards;
+
+    z-index: 100;
+
+    animation:
+        fall linear forwards;
 }
 
-/* Animations */
+/* =========================
+   ANIMATIONS
+========================= */
+
 @keyframes swing {
-    0%,100% { transform: rotate(-5deg); }
-    50% { transform: rotate(5deg); }
-}
 
-@keyframes flicker {
-    from { transform: scale(1); }
-    to { transform: scale(1.15) translateY(-3px); }
-}
+    0%,100% {
+        transform: rotate(-5deg);
+    }
 
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(720deg);
+    50% {
+        transform: rotate(5deg);
     }
 }
 
+@keyframes flicker {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform:
+            scale(1.15)
+            translateY(-3px);
+    }
+}
+
+@keyframes fall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
 @media(max-width:600px) {
+
     header {
         padding-top: 40px;
     }
 
-    .candles {
-        gap: 35px;
+    header h1 {
+        font-size: 46px;
     }
 
-    .cake {
-        height: 160px;
+    .subtitle {
+        font-size: 17px;
     }
 
     .hero {
-        height: 180px;
+        height: 130px;
+    }
+
+    .cake-area {
+        width: 88%;
+
+        /* Gives the candles enough room */
+        padding-top: 75px;
+    }
+
+    .candles {
+        top: 5px;
+
+        gap: 40px;
+    }
+
+    .candle {
+        width: 24px;
+        height: 70px;
+    }
+
+    .cake {
+        height: 170px;
+    }
+
+    .message {
+        margin-top: 50px;
+    }
+
+    .message h2 {
+        font-size: 28px;
+    }
+
+    .message p {
+        font-size: 16px;
     }
 }
 </style>
@@ -296,28 +541,73 @@ button:hover {
 
 <body>
 
+<!-- Spider web background -->
 <div class="web"></div>
 
+<!-- =========================
+     TITLE
+========================= -->
+
 <header>
-    <h1>Happy <span>Birthday</span> Biboy! 🎉</h1>
-    <div class="subtitle">🕷️ YOUR SUPERHERO DAY 🕷️</div>
+
+    <h1>
+        HAPPY
+        <br>
+
+        <span>BIRTHDAY</span>
+
+        <br>
+
+        BIBOY! 🎉
+    </h1>
+
+    <div class="subtitle">
+        🕷️ YOUR SUPERHERO DAY 🕷️
+    </div>
+
 </header>
 
+<!-- =========================
+     SPIDER
+========================= -->
+
 <div class="hero">
+
     <div class="spider">
+
         <div class="web-line"></div>
+
     </div>
+
 </div>
+
+<!-- =========================
+     CAKE
+========================= -->
 
 <div class="cake-area">
 
+    <!-- Candles -->
     <div class="candles">
-        <div class="candle"><div class="flame"></div></div>
-        <div class="candle"><div class="flame"></div></div>
-        <div class="candle"><div class="flame"></div></div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+
     </div>
 
+
+    <!-- Cake -->
     <div class="cake">
+
         <div class="cream"></div>
 
         <div class="drip"></div>
@@ -325,62 +615,116 @@ button:hover {
         <div class="drip"></div>
         <div class="drip"></div>
 
-        <div class="cherry c1">🍒</div>
-        <div class="cherry c2">🍒</div>
-        <div class="cherry c3">🍒</div>
-        <div class="cherry c4">🍒</div>
+        <div class="cherry c1">
+            🍒
+        </div>
+
+        <div class="cherry c2">
+            🍒
+        </div>
+
+        <div class="cherry c3">
+            🍒
+        </div>
+
+        <div class="cherry c4">
+            🍒
+        </div>
+
     </div>
 
 </div>
 
+<!-- =========================
+     MESSAGE
+========================= -->
+
 <div class="message">
-    <h2>🕷️ Wishing You an Amazing Birthday! 🎂</h2>
+
+    <h2>
+        🕷️ Wishing You an Amazing Birthday! 🎂
+    </h2>
+
     <p>
-        May your special day be filled with happiness,
-        fun, and unforgettable memories! ❤️
+        May your special day be filled with
+        happiness, fun, and unforgettable
+        memories! ❤️
     </p>
+
 </div>
+
+<!-- =========================
+     BUTTON
+========================= -->
 
 <button onclick="celebrate()">
     🕷️ Celebrate! 🎉
 </button>
 
+
 <script>
 
 function celebrate() {
 
-    // Confetti
+    /* Create confetti */
+
     for (let i = 0; i < 100; i++) {
 
-        const confetti = document.createElement("div");
+        const confetti =
+            document.createElement("div");
 
-        confetti.classList.add("confetti");
+        confetti.classList.add(
+            "confetti"
+        );
 
-        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.left =
+            Math.random() * 100 + "vw";
 
         confetti.style.background =
-            ["#e71920", "#ffffff", "#1684ff", "#ffd000"][Math.floor(Math.random() * 4)];
+            [
+                "#e71920",
+                "#ffffff",
+                "#1684ff",
+                "#ffd000"
+            ][
+                Math.floor(
+                    Math.random() * 4
+                )
+            ];
 
         confetti.style.animationDuration =
             (2 + Math.random() * 3) + "s";
 
         confetti.style.transform =
-            "rotate(" + Math.random() * 360 + "deg)";
+            "rotate(" +
+            Math.random() * 360 +
+            "deg)";
 
-        document.body.appendChild(confetti);
+        document.body.appendChild(
+            confetti
+        );
 
         setTimeout(() => {
+
             confetti.remove();
+
         }, 5000);
     }
 
-    // Birthday message
+
+    /* Birthday alert */
+
     setTimeout(() => {
-        alert("🎉 HAPPY BIRTHDAY BIBOY! 🕷️🎂❤️");
+
+        alert(
+            "🎉 HAPPY BIRTHDAY BIBOY! 🕷️🎂❤️"
+        );
+
     }, 500);
+
 }
 
 </script>
 
 </body>
-</html>
+    </html>
